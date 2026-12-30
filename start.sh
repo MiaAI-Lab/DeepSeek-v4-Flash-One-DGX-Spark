@@ -445,8 +445,9 @@ services:
     network_mode: host
     ipc: host
     shm_size: 16gb
-    # Boot fix for the 26.02 image: upgrade xgrammar>=0.2.4 (tool calling),
-    # restore transformers (pip side effect), then exec the image entrypoint.
+    # Boot fix for the 26.02 image: pin xgrammar==0.2.4 with --no-deps
+    # (tool calling, preserving image transformers & apache-tvm-ffi for
+    # tilelang), then exec the image entrypoint.
     # 256k variant: entrypoint is the PATCHED copy that reads KV_FP8_ROPE /
     # VLLM_DSV4_PADDED_NVFP4 from the environment (see image-patch/).
     entrypoint: ["/bin/bash", "-lc", "bash /patch-run-entrypoint.sh && exec /opt/recipe/scripts/entrypoint.sh"]
